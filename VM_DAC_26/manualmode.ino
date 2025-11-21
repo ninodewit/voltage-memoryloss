@@ -1,35 +1,29 @@
-volatile boolean triggerTwo, triggerLambda, triggerOne, padPressure;
 boolean padStates[12] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 
 void manualmode() {
   if (intoManualMode == 0) {
     Serial.println("intoManualMode");
-
-    attachInterrupt(digitalPinToInterrupt(0), toggleTwo, RISING); //2
-    attachInterrupt(digitalPinToInterrupt(1), toggleLambda, RISING); //lambda
-    attachInterrupt(digitalPinToInterrupt(7), readPadPressure, FALLING);
-
     intoManualMode = 1;
   }
 
-  if (triggerTwo) {
-    triggerTwo = 0;
+  if (inputTwoTriggered) {
+    inputTwoTriggered = 0;
     padStates[10] = 1 - padStates[10];
   }
-  if (triggerLambda) {
-    triggerLambda = 0;
+  if (inputLambdaTriggered) {
+    inputLambdaTriggered = 0;
     padStates[9] = 1 - padStates[9];
   }
-  if (triggerOne == 0 && inGate == 0) {
-    triggerOne = 1;
+  if (inputOneTriggered == 0 && inGate == 0) {
+    inputOneTriggered = 1;
   }
-  if (triggerOne == 1 && inGate == 1) {
-    triggerOne = 0;
+  if (inputOneTriggered == 1 && inGate == 1) {
+    inputOneTriggered = 0;
     padStates[8] = 1 - padStates[8];
   }
 
-  if (padPressure) {
-    padPressure = 0;
+  if (padTouched) {
+    padTouched = 0;
     getTouchDataManualMode();
   }
 
@@ -45,18 +39,6 @@ void manualmode() {
     }
     analogWrite(pwmpin[i], voltage * 0.06); //255
   }
-}
-
-void toggleTwo() {
-  triggerTwo = 1;
-}
-
-void toggleLambda() {
-  triggerLambda = 1;
-}
-
-void readPadPressure() {
-  padPressure = 1;
 }
 
 void getTouchDataManualMode() {

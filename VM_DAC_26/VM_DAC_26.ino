@@ -56,6 +56,7 @@ byte padNumber = 0;
 
 // mode switching / one time action toggles
 boolean intoManualMode = 0, intoSeqMode = 0, gate = 0;
+volatile boolean padTouched, inputOneTriggered, inputLambdaTriggered, inputTwoTriggered;
 
 // manual mode
 boolean editing = 0;
@@ -107,13 +108,24 @@ void setup() {
   dac4.setVoltage(outValue[4], false);
   dac5.setVoltage(outValue[5], false);
 
-//  writeLED();
+  attachInterrupt(digitalPinToInterrupt(0), triggerInputTwo, RISING);
+  attachInterrupt(digitalPinToInterrupt(1), triggerInputLambda, RISING);
+  attachInterrupt(digitalPinToInterrupt(7), touchPad, FALLING);
+}
 
+void triggerInputLambda() {
+  inputLambdaTriggered = 1;
+}
+
+void triggerInputTwo() {
+  inputTwoTriggered = 1;
+}
+
+void touchPad() {
+  padTouched = 1;
 }
 
 void loop() {
-  // ****************************** sensor read section ******************************
-
   currentMillis = millis();
 
   for (int i = 0; i < 4; i++) { // button state read
@@ -143,7 +155,6 @@ void loop() {
       }
     }
   }
-  // ****************************** normal mode ******************************
 
   if (switchstate == 0) {
     intoSeqMode = 0;
@@ -153,5 +164,4 @@ void loop() {
     intoManualMode = 0;
     seqmode();
   }
-
-} // loop
+}
