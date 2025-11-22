@@ -2,7 +2,6 @@ boolean padStates[12] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 
 void manualmode() {
   if (intoManualMode == 0) {
-    Serial.println("intoManualMode");
     intoManualMode = 1;
   }
 

@@ -2,10 +2,7 @@ byte top = 6, bottom = 0, seqLength = 6, degree = 68;
 float factor = 0.5;
 
 void seqmode() {
-
   if (intoSeqMode == 0) {
-    Serial.println("intoSeqMode");
-    writeSeqLED();
     intoSeqMode = 1;
   }
 
