@@ -14,10 +14,10 @@ void manualmode() {
     inputLambdaTriggered = 0;
     padStates[9] = 1 - padStates[9];
   }
-  if (inputOneTriggered == 0 && inGate == 0) {
+  if (inputOneTriggered == 0 && inputGate == 0) {
     inputOneTriggered = 1;
   }
-  if (inputOneTriggered == 1 && inGate == 1) {
+  if (inputOneTriggered == 1 && inputGate == 1) {
     inputOneTriggered = 0;
     padStates[8] = 1 - padStates[8];
   }

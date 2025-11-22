@@ -1,4 +1,4 @@
-byte top = 6, bottom = 0, seqLength = 6, degree = 68; //68
+byte top = 6, bottom = 0, seqLength = 6, degree = 68;
 float factor = 0.5;
 
 void seqmode() {
@@ -22,10 +22,10 @@ void seqmode() {
     inputLambdaTriggered = 0;
     top = 6;
   }
-  if (inputOneTriggered == 0 && inGate == 0) {
+  if (inputOneTriggered == 0 && inputGate == 0) {
     inputOneTriggered = 1;
   }
-  if (inputOneTriggered == 1 && inGate == 1) {
+  if (inputOneTriggered == 1 && inputGate == 1) {
     inputOneTriggered = 0;
     top = (top - 1) % 6 + 6;
   }

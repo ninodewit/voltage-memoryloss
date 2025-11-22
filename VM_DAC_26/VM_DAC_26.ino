@@ -40,7 +40,7 @@ const byte padnumbermap[12] = {
 };
 
 // sensor values
-boolean buttonstate[4], switchstate = 0, touchStates[12], inGate = 0;
+boolean buttonstate[4], switchstate = 0, touchStates[12], inputGate = 0;
 int potValue[6];
 
 // values for output operations
@@ -136,7 +136,7 @@ void loop() {
   for (int i = 0; i < 6; i++) {
     potValue[i] = analogRead(potPin[i]) << 2;
   }
-  inGate = digitalRead(inPin); // read value from gate inputs
+  inputGate = digitalRead(inPin); // read value from gate inputs
 
   if (true) {
     byte tmp = 0;
