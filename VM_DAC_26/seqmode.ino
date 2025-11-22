@@ -46,11 +46,11 @@ void getTouchDataSeqMode() {
     if (touched & (1 << i)) {
       if (touchStates[i] == 0) {
         //pin i was just touched
-        digitalWrite(gatepin, 1);
+        digitalWrite(gatePin, 1);
         gate = 1;
         gateMillis = currentMillis;
 
-        padNumber = padnumbermap[i];
+        padNumber = padNumberMap[i];
 
         if (padNumber > 5) {
           top = padNumber;
@@ -78,11 +78,11 @@ void getTouchDataSeqMode() {
 void writeSeqLED() {
   for (int i = 0; i < 6; i++) {
     if (i == top % 6) {
-      analogWrite(pwmpin[i], 255);
+      analogWrite(pwmPin[i], 255);
 //     } else if (i == bottom) {
-//       analogWrite(pwmpin[i], 7);
+//       analogWrite(pwmPin[i], 7);
     } else {
-      analogWrite(pwmpin[i], 0);
+      analogWrite(pwmPin[i], 0);
     }
   }
 }

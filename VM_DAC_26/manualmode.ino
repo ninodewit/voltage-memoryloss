@@ -36,7 +36,7 @@ void manualmode() {
       case 4: dac4.setVoltage(voltage, false); break;
       case 5: dac5.setVoltage(voltage, false); break;
     }
-    analogWrite(pwmpin[i], voltage * 0.06); //255
+    analogWrite(pwmPin[i], voltage * 0.06); //255
   }
 }
 
@@ -53,11 +53,11 @@ void getTouchDataManualMode() {
     if (touched & (1 << i)) {
       if (touchStates[i] == 0) {
         //pin i was just touched
-        digitalWrite(gatepin, 1);
+        digitalWrite(gatePin, 1);
         gate = 1;
         gateMillis = currentMillis;
 
-        byte padNumber = padnumbermap[i];
+        byte padNumber = padNumberMap[i];
         if (padNumber > 5) {
           padStates[padNumber] = 1 - padStates[padNumber];
         } else {
@@ -68,7 +68,7 @@ void getTouchDataManualMode() {
     } else {
       if (touchStates[i] == 1) {
         //pin i is no longer being touched
-        byte padNumber = padnumbermap[i];
+        byte padNumber = padNumberMap[i];
         if (padNumber < 6) {
           padStates[padNumber] = 0;
         }
