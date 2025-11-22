@@ -47,7 +47,6 @@ void getTouchDataSeqMode() {
 
   for (int i = 0; i < 12; i++) { // Check what electrodes were pressed
     if (touched & (1 << i)) {
-
       if (touchStates[i] == 0) {
         //pin i was just touched
         digitalWrite(gatepin, 1);
@@ -83,6 +82,8 @@ void writeSeqLED() {
   for (int i = 0; i < 6; i++) {
     if (i == top % 6) {
       analogWrite(pwmpin[i], 255);
+//     } else if (i == bottom) {
+//       analogWrite(pwmpin[i], 7);
     } else {
       analogWrite(pwmpin[i], 0);
     }

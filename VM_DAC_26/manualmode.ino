@@ -51,7 +51,6 @@ void getTouchDataManualMode() {
   uint16_t touched = ((MSB << 8) | LSB); //16bits that make up the touch states
 
   for (int i = 0; i < 12; i++) { // Check what electrodes were pressed
-
     if (touched & (1 << i)) {
       if (touchStates[i] == 0) {
         //pin i was just touched
@@ -77,7 +76,5 @@ void getTouchDataManualMode() {
       }
       touchStates[i] = 0;
     }
-
   }
-  
 }
