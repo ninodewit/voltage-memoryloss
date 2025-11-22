@@ -24,56 +24,44 @@ Adafruit_MCP4725 dac3;
 Adafruit_MCP4725 dac4;
 Adafruit_MCP4725 dac5;
 
-const byte gatepin = 16, inPin = 17, switchpin = 15;
-const byte buttonpin[4] = {
+const byte gatePin = 16, inPin = 17, switchPin = 15;
+const byte buttonPin[4] = {
   12, 8, 4, 14
 };
 const int potPin[6] = {
   A0, A1, A2, A3, A4, A5
 };
-const byte pwmpin[6] = {
+const byte pwmPin[6] = {
   13, 11, 10, 9, 6, 5
 };
-const byte padnumbermap[12] = {
-//  0, 6, 1, 7, 2, 8, 3, 9, 4, 10, 5, 11
+const byte padNumberMap[12] = {
   6, 0, 7, 1, 8, 2, 9, 3, 10, 4, 11, 5
 };
 
 // sensor values
-boolean buttonstate[4], switchstate = 0, touchStates[12], inGate = 0;
+boolean buttonState[4], switchState = 0, touchStates[12], inputGate = 0;
 int potValue[6];
 
-// values for output operations
-int midValue[6], sampledValue[6], outValue[6];
-
 // memory operation
-int tempMem[504];
-int addr[6] = {
-  0, 1, 2, 3, 4, 5
-};
 byte currentPreset = 0;
 byte padNumber = 0;
 
 // mode switching / one time action toggles
-boolean intoManualMode = 0, intoSeqMode = 0, gate = 0;
+boolean intoManualMode = 0, intoSeqMode = 0, gate = 0, inputOneTriggered;
+volatile boolean padTouched, inputLambdaTriggered, inputTwoTriggered;
 
-// manual mode
-boolean editing = 0;
-
-// subMode2
-byte gateLenPot = 50;
-int gateLen = 20;
+int gateLength = 20;
 
 // timing
 unsigned long currentMillis = 0, prevMillis = 0, gateMillis = 0;
 void setup() {
   pinMode(inPin, INPUT);
   for (int i = 0; i < 4; i++) {
-    pinMode(buttonpin[i], INPUT_PULLUP);
+    pinMode(buttonPin[i], INPUT_PULLUP);
   }
-  pinMode(switchpin, INPUT_PULLUP);
+  pinMode(switchPin, INPUT_PULLUP);
   pinMode(7, INPUT_PULLUP);
-  pinMode(gatepin, OUTPUT);
+  pinMode(gatePin, OUTPUT);
 
   Wire.begin();
   Serial.end();
@@ -87,44 +75,43 @@ void setup() {
   dac5.begin(0x65);
   TWBR = 12; // 400 khz
 
-  for (int i = 0; i < 504; i++) {
-    byte lo = EEPROM.read(i * 2);
-    byte hi = EEPROM.read(i * 2 + 1);
-    tempMem[i] = (hi << 8) | lo;
-  }
-
-  for (int i = 0; i < 6; i++) {
-    addr[i] = currentPreset * 6 + i;
-    midValue[i] = tempMem[addr[i]];
-    outValue[i] = tempMem[addr[i]];
-  }
-
   // write to dacs
-  dac0.setVoltage(outValue[0], false);
-  dac1.setVoltage(outValue[1], false);
-  dac2.setVoltage(outValue[2], false);
-  dac3.setVoltage(outValue[3], false);
-  dac4.setVoltage(outValue[4], false);
-  dac5.setVoltage(outValue[5], false);
+  dac0.setVoltage(0, false);
+  dac1.setVoltage(0, false);
+  dac2.setVoltage(0, false);
+  dac3.setVoltage(0, false);
+  dac4.setVoltage(0, false);
+  dac5.setVoltage(0, false);
 
-//  writeLED();
+  attachInterrupt(digitalPinToInterrupt(0), triggerInputTwo, RISING);
+  attachInterrupt(digitalPinToInterrupt(1), triggerInputLambda, RISING);
+  attachInterrupt(digitalPinToInterrupt(7), touchPad, FALLING);
+}
 
+void triggerInputLambda() {
+  inputLambdaTriggered = 1;
+}
+
+void triggerInputTwo() {
+  inputTwoTriggered = 1;
+}
+
+void touchPad() {
+  padTouched = 1;
 }
 
 void loop() {
-  // ****************************** sensor read section ******************************
-
   currentMillis = millis();
 
   for (int i = 0; i < 4; i++) { // button state read
-    buttonstate[i] = !digitalRead(buttonpin[i]);
+    buttonState[i] = !digitalRead(buttonPin[i]);
   }
-  switchstate = !digitalRead(switchpin); // switch state read
+  switchState = !digitalRead(switchPin); // switch state read
 
   for (int i = 0; i < 6; i++) {
     potValue[i] = analogRead(potPin[i]) << 2;
   }
-  inGate = digitalRead(inPin); // read value from gate inputs
+  inputGate = digitalRead(inPin); // read value from gate inputs
 
   if (true) {
     byte tmp = 0;
@@ -132,20 +119,19 @@ void loop() {
       tmp += touchStates[i];
     }
     if (tmp == 0) {
-      digitalWrite(gatepin, 0);
+      digitalWrite(gatePin, 0);
     }
   }
   else {
     if (gate) { // gate operation
-      if (currentMillis - gateMillis > gateLen) {
-        digitalWrite(gatepin, 0);
+      if (currentMillis - gateMillis > gateLength) {
+        digitalWrite(gatePin, 0);
         gate = 0;
       }
     }
   }
-  // ****************************** normal mode ******************************
 
-  if (switchstate == 0) {
+  if (switchState == 0) {
     intoSeqMode = 0;
     manualmode();
   }
@@ -153,5 +139,4 @@ void loop() {
     intoManualMode = 0;
     seqmode();
   }
-
-} // loop
+}
