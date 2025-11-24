@@ -1,4 +1,4 @@
-# Voltage Memoryless
+# Voltage Memoryloss
 Alternative firmware for the Meng Qi Voltage Memory Eurorack module. 
 
 For original manual and firmware, see https://www.mengqimusic.com/voltage-memory
